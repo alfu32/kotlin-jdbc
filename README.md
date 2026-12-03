@@ -1,7 +1,8 @@
 # Kotlin-JDBC
 
-[![Build Status](https://travis-ci.org/vsch/kotlin-jdbc.svg)](https://travis-ci.org/vsch/kotlin-jdbc)
-[![Maven Central status](https://img.shields.io/maven-central/v/com.vladsch.kotlin-jdbc/kotlin-jdbc.svg)](https://search.maven.org/search?q=g:com.vladsch.kotlin-jdbc)<!-- @IGNORE PREVIOUS: link -->
+[![CI](https://github.com/alfu32/kotlin-jdbc/actions/workflows/ci.yml/badge.svg)](https://github.com/alfu32/kotlin-jdbc/actions/workflows/ci.yml)
+
+Fork of [vsch/kotlin-jdbc](https://github.com/vsch/kotlin-jdbc), published to GitHub Packages as `io.github.alfu32:kotlin-jdbc`.
 
 ## Version 0.5.0 API Breaking Release
 
@@ -107,20 +108,49 @@ functions, procedures, tables, triggers and views. See [Migrations](#migrations)
 
 ## Getting Started
 
-#### Maven
+GitHub Packages requires authentication even for public packages: create a personal access
+token with `read:packages` and put it in `~/.gradle/gradle.properties` (never in the project):
 
-```maven
-<dependency>
-    <groupId>com.vladsch.kotlin-jdbc</groupId>
-    <artifactId>kotlin-jdbc</artifactId>
-    <version>0.5.0</version>
-</dependency>
+```properties
+gpr.user=<your github user>
+gpr.key=<token>
 ```
 
-#### Gradle
+#### Gradle (Kotlin DSL)
 
-```gradle
-compile "com.vladsch.kotlin-jdbc:kotlin-jdbc:0.5.0"
+```kotlin
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://maven.pkg.github.com/alfu32/kotlin-jdbc")
+        credentials {
+            username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
+            password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
+        }
+    }
+}
+
+dependencies {
+    implementation("io.github.alfu32:kotlin-jdbc:0.5.3")
+}
+```
+
+#### Maven
+
+Add a `<server><id>github</id>` with the same credentials to `~/.m2/settings.xml`, then:
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/alfu32/kotlin-jdbc</url>
+    </repository>
+</repositories>
+<dependency>
+    <groupId>io.github.alfu32</groupId>
+    <artifactId>kotlin-jdbc</artifactId>
+    <version>0.5.3</version>
+</dependency>
 ```
 
 ### Example

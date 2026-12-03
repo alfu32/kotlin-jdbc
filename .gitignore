@@ -38,3 +38,10 @@ buildNumber.properties
 !/.mvn/wrapper/maven-wrapper.jar
 
 /.idea/workspace.xml
+.gradle/
+build/
+!/gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
